@@ -18,7 +18,7 @@ export type Snap = { s: number; at: number; source: string; prices: number[] };
 
 const num = (x: any) => Number(x);
 export function chain(net: Net) {
-  const pc = createPublicClient({ batch: { multicall: false }, transport: fallback(net.rpcs.map((u) => http(u, { timeout: 15_000, batch: { batchSize: 50, wait: 10 } }))) });
+  const pc = createPublicClient({ batch: { multicall: false }, transport: fallback(net.rpcs.map((u) => http(u, { timeout: 15_000, batch: { batchSize: 10, wait: 10 } }))) });
   const read = (functionName: string, args: unknown[] = []) => pc.readContract({ address: net.receipts, abi: receiptsAbi, functionName: functionName as any, args: args as any }) as Promise<any>;
   const toCall = (id: number, c: any): Call => ({
     id, caller: c.caller, sealedAt: num(c.sealedAt), snapAtSeal: num(c.snapAtSeal), revealRound: num(c.revealRound), commitment: c.commitment,
