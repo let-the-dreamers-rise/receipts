@@ -1,2 +1,2 @@
-// End card. Swap in the live app URL and the bot handle before the final render.
-export const CTA = { url: 'github.com/let-the-dreamers-rise/receipts', bot: 'Telegram bot included' };
+// End card: the live app and the bot.
+export const CTA = { url: 'receipts-xlayer.vercel.app', bot: '@receipts_calls_bot' };
