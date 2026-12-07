@@ -1,0 +1,72 @@
+{
+ "network": "xlayer-testnet",
+ "chainId": 1952,
+ "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "at": "2026-12-01T03:33:49.391Z",
+ "txs": [
+  {
+   "what": "deploy TapeOutStandIn",
+   "hash": "0xd8a09f7e0dbce58fb83f7fa1be95cc1dfa3f657cfae16fd235e2a6ec603f5c6e",
+   "gas": "1060754"
+  },
+  {
+   "what": "tapeout qc",
+   "hash": "0xdaee67570d4f9dd866dd86e633e6a53841862b0f7dcb74678d8e2a9137898e91",
+   "gas": "207448"
+  },
+  {
+   "what": "tapeout fa",
+   "hash": "0xbfccdd8e7c051dae8e39f76093570fd47f372310710ba8b48bf53a10d07b4df1",
+   "gas": "144250"
+  },
+  {
+   "what": "tapeout ha",
+   "hash": "0xb3cfbb281f7be611d7763b03b1cfe1292afe4a83afc99acf4283c16a3686c6cf",
+   "gas": "143282"
+  },
+  {
+   "what": "tapeout buf",
+   "hash": "0x0da8d73e222ffc2caf804f2a79d572966ccf5ca660d7762aafc3d263fe2371a0",
+   "gas": "214365"
+  },
+  {
+   "what": "tapeout grader 20Q",
+   "hash": "0xc50791c9272119102304531d9bb1fea49a71f6d5c832e39bcc559df40b8fae5c",
+   "gas": "2295373"
+  },
+  {
+   "what": "tapeout grader 50Q",
+   "hash": "0x8469e9af4cd5dab7afe343f67da104f81638f88173706437c6c7edd2f9fa0943",
+   "gas": "5245654"
+  },
+  {
+   "what": "tapeout grader 180Q",
+   "hash": "0x5f19fabc5a035a77fea41609a55136e7bc7e2a58036545f8a6755906115cb26e",
+   "gas": "18066581"
+  },
+  {
+   "what": "deploy DrandQuicknetVerifier",
+   "hash": "0x69c3058bfaf8dadadced0791f74c597d81015c8e49a8c067abd9571d3d6887b6",
+   "gas": "865720"
+  },
+  {
+   "what": "deploy SealedExams",
+   "hash": "0x7bcd78e34d1ed89234e91a2074d119eb434ba76e635219305911db4635259ae1",
+   "gas": "1502956"
+  }
+ ],
+ "processor": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+ "cells": {
+  "qc": "1",
+  "fa": "2",
+  "ha": "3",
+  "buf": "4"
+ },
+ "graders": {
+  "20": "5",
+  "50": "6",
+  "180": "7"
+ },
+ "verifier": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
+ "sealed": "0x8a791620dd6260079bf849dc5567adc3f2fdc318"
+}

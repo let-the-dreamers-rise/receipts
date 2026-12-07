@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+build/
+cache/
+contracts/out/
+contracts/cache/
+film/public/tex/
+film/out/
+*.key
+.env

@@ -1,0 +1,6 @@
+[
+ {"symbol": "BTC", "decimals": 1},
+ {"symbol": "ETH", "decimals": 2},
+ {"symbol": "OKB", "decimals": 3},
+ {"symbol": "SOL", "decimals": 3}
+]

@@ -1,0 +1,6 @@
+[
+ {"symbol":"BTC","decimals":3,"pool":"0x520f8c07a529ffb5230e76bcb8ea553d664e5b76","kind":"v3","asset":1,"dec0":6,"dec1":8,"twap":60,"liquidityUsd":2223167,"dex":"uniswap-v3-x-layer","checkedAtBlock":77372158},
+ {"symbol":"ETH","decimals":5,"pool":"0x6e18cebfb9c5bbcf127b97a6dab026e941fff6d5","kind":"v3","asset":1,"dec0":6,"dec1":18,"twap":60,"liquidityUsd":2182299,"dex":"uniswap-v3-x-layer","checkedAtBlock":77372158},
+ {"symbol":"OKB","decimals":6,"pool":"0x9f73888fb725a3409548bc8d2e42365ac063e148","kind":"v3","asset":1,"dec0":6,"dec1":18,"twap":60,"liquidityUsd":1111779,"dex":"uniswap-v3-x-layer","checkedAtBlock":77372158},
+ {"symbol":"SOL","decimals":6,"pool":"0x1284d2df2bf7dac317d219d055bd16f8259e06df","kind":"v3","asset":1,"dec0":6,"dec1":9,"twap":60,"liquidityUsd":1932766,"dex":"uniswap-v3-x-layer","checkedAtBlock":77372158}
+]

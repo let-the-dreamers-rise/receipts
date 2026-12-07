@@ -1,0 +1,33 @@
+# Free proof runs on GitHub's runners (which can reach X Layer): contract tests, the chip vs the reference,
+# and the mainnet-fork proof on the real TapeOut contracts. Nothing is sent to X Layer; nothing is spent.
+name: proof
+on: [push, workflow_dispatch]
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Contract tests
+        working-directory: contracts
+        run: forge test -vv
+      - name: App deps
+        working-directory: app
+        run: npm ci
+      - name: Chip vs reference (20,000 calls) and call format
+        working-directory: app
+        run: npx tsx scripts/scorer.test.ts && npx tsx scripts/score.test.ts && npx tsx scripts/call.test.ts
+      - name: Trustless tape on X Layer mainnet pools (deployless eth_call, nothing deployed)
+        working-directory: app
+        run: RPC=https://rpc.xlayer.tech npx tsx scripts/tape-check.ts
+      - name: Mainnet-fork proof on the real TapeOut contracts
+        working-directory: app
+        run: |
+          anvil --fork-url https://rpc.xlayer.tech --chain-id 196 --port 8546 --silent &
+          sleep 8
+          RPC=http://127.0.0.1:8546 npx tsx scripts/fork-proof.ts
+      - uses: actions/upload-artifact@v4
+        with: { name: fork-proof, path: "app/deploy/fork-proof.json\napp/deploy/tape-check.json" }

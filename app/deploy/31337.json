@@ -1,0 +1,96 @@
+{
+ "chainId": 31337,
+ "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+ "at": "2026-12-06T14:34:48.214Z",
+ "txs": [
+  {
+   "what": "deploy TapeOutStandIn",
+   "hash": "0xb4c988686911338ca44a67c531c5b628b8a5755922973874578cf41822770b24",
+   "gas": "1059674"
+  },
+  {
+   "what": "tapeout ge32 cell",
+   "hash": "0x1cbb35b85ecc6ef805eafd3eb344a69e7a55c6bb76f4baac3efce147d13deb61",
+   "gas": "1614891"
+  },
+  {
+   "what": "tapeout call ruling chip",
+   "hash": "0x0de70839f4650c2ca95d2f658a2651dd1eb9e50a4fdb6375e0b9a762d3630c99",
+   "gas": "835527"
+  },
+  {
+   "what": "tapeout sub32 cell",
+   "hash": "0x354cb3b45115605a5a656b4bcc74d0be91fd2fae277c984d16d8f811b4e04195",
+   "gas": "3079914"
+  },
+  {
+   "what": "tapeout sub33 cell",
+   "hash": "0xbdafa380ef784b7d83afbade9a2acdc079512d0de7e2bfcdec5f1135e34ba46a",
+   "gas": "3173930"
+  },
+  {
+   "what": "tapeout score chip (divider)",
+   "hash": "0x524ac52329f22fbb3bc3a0e711cdf15b3e95ec71e9ba651bfefa7087a494f68b",
+   "gas": "4599496"
+  },
+  {
+   "what": "deploy TestUSDT",
+   "hash": "0x4d52128548fc69de231359428d1ac7bfef0414c03cbd59184dcb5964658b4f80",
+   "gas": "397068"
+  },
+  {
+   "what": "deploy Receipts",
+   "hash": "0x5de0ff9f41ee592702bbdb073191c0af47c8bd99b30787953e3f4fb9fccdbb97",
+   "gas": "2956123"
+  },
+  {
+   "what": "list BTC",
+   "hash": "0xb34605c3d895c9a527ca4d70f9d011773989ba592edb27b2677f99297618fff4",
+   "gas": "96936"
+  },
+  {
+   "what": "list ETH",
+   "hash": "0x3e20b27c70a10e50c9d0675953b1ca61a5cf40dfb1435b7f7f70cad809734072",
+   "gas": "79836"
+  },
+  {
+   "what": "list OKB",
+   "hash": "0x2f34a063fce10f899bc4efe4563e4667ee3c72d899a451c16ee3ed531d67b918",
+   "gas": "79836"
+  },
+  {
+   "what": "list SOL",
+   "hash": "0xef0375b159c331bb10893899446958c8a27955f5973d0c52ca35a029200471bf",
+   "gas": "79836"
+  }
+ ],
+ "processor": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+ "cells": {
+  "ge": "1",
+  "sub32": "3",
+  "sub33": "4"
+ },
+ "chipId": "2",
+ "scoreChipId": "5",
+ "usd": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+ "receipts": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+ "startBlock": "8",
+ "tokens": [
+  {
+   "symbol": "BTC",
+   "decimals": 1
+  },
+  {
+   "symbol": "ETH",
+   "decimals": 2
+  },
+  {
+   "symbol": "OKB",
+   "decimals": 3
+  },
+  {
+   "symbol": "SOL",
+   "decimals": 3
+  }
+ ]
+}
