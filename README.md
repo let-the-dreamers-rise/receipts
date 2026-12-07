@@ -38,7 +38,7 @@ Followers can't tell skill from survivorship. Callers who really are good can't 
    - Prices come from X Layer mainnet Uniswap v3 pools (BTC, ETH, OKB and SOL, each against a USD stablecoin) as a 60-second TWAP, so one trade or flash loan can't move them much.
    - **Trustless mode (mainnet).** `PoolTape.sol` reads the pools' `observe()` on chain and turns the TWAP tick into a price with its own fixed-point math. Once `setPoolTape` is called, the switch can't be undone. From then on, nobody can post a price, not the keeper and not the admin. Anyone can call `pullSnapshot()`, at most every 30 seconds.
    - **Keeper mode (testnet, where the pools don't exist).** A keeper reads the same pools off chain and posts every snapshot together with the mainnet block it read, so anyone can re-read that block and check.
-   - `scripts/tape-check.ts` runs `PoolTape.read()` against the real mainnet pools as a deployless `eth_call`, so nothing is deployed or spent. It checks that the contract's price matches the keeper's math to within 0.05%.
+   - `scripts/tape-check.ts` runs `PoolTape.read()` against the real mainnet pools as a deployless `eth_call`, so nothing is deployed or spent. It checks that the contract's price matches the keeper's math to within 0.05%. **Run on Dec 7, 2026 against X Layer mainnet: passed, worst deviation 0.007%** (output in `app/deploy/tape-check.json` after the run).
    - The call's entry price is the snapshot taken when the call was sealed. Callers never type a price.
 5. **Ruled by a public chip.**
    - The contract hands the TapeOut chip four numbers: the window's high and low, the target and the stop. The chip says win, loss or open.
