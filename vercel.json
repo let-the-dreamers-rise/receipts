@@ -1,0 +1,1 @@
+{ "buildCommand": "cd app && npm install && npx vite build", "outputDirectory": "app/dist", "installCommand": "echo skip" }
