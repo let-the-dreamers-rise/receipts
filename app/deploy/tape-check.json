@@ -1,0 +1,34 @@
+{
+ "what": "PoolTape.read() on X Layer mainnet pools (deployless eth_call) vs the keeper's math",
+ "chainId": 196,
+ "block": "77902977",
+ "at": "2026-12-07T19:33:38.596Z",
+ "rows": [
+  {
+   "symbol": "BTC",
+   "contract": 47522.663,
+   "keeper": 47522.663,
+   "deviation": 0
+  },
+  {
+   "symbol": "ETH",
+   "contract": 1453.51285,
+   "keeper": 1453.51285,
+   "deviation": 0
+  },
+  {
+   "symbol": "OKB",
+   "contract": 76.239976,
+   "keeper": 76.234767,
+   "deviation": 0.00006832840454539593
+  },
+  {
+   "symbol": "SOL",
+   "contract": 59.471451,
+   "keeper": 59.467289,
+   "deviation": 0.00006998805679539217
+  }
+ ],
+ "worst": 0.00006998805679539217,
+ "result": "pass"
+}

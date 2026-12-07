@@ -1,72 +1,91 @@
 {
- "network": "xlayer-testnet",
  "chainId": 1952,
- "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
- "at": "2026-12-01T03:33:49.391Z",
+ "deployer": "0xA7F5AE33DaCDF579cCb77e9eBEd8002B608e0e31",
+ "at": "2026-12-07T19:38:05.502Z",
  "txs": [
   {
-   "what": "deploy TapeOutStandIn",
-   "hash": "0xd8a09f7e0dbce58fb83f7fa1be95cc1dfa3f657cfae16fd235e2a6ec603f5c6e",
-   "gas": "1060754"
+   "what": "tapeout ge32 cell",
+   "hash": "0xcce761899d863fa2194a2f027e6a4c9b393f39881ab84d5859a4193753492f00",
+   "gas": "1597791"
   },
   {
-   "what": "tapeout qc",
-   "hash": "0xdaee67570d4f9dd866dd86e633e6a53841862b0f7dcb74678d8e2a9137898e91",
-   "gas": "207448"
+   "what": "tapeout call ruling chip",
+   "hash": "0xa43553a6234f1543528a0b272db4f6a5040fbd5e37434b6c22eae760e29adfdd",
+   "gas": "835479"
   },
   {
-   "what": "tapeout fa",
-   "hash": "0xbfccdd8e7c051dae8e39f76093570fd47f372310710ba8b48bf53a10d07b4df1",
-   "gas": "144250"
+   "what": "tapeout sub32 cell",
+   "hash": "0x36a052c4f9744ee24ce180e7d16aeb2abb8b5dbc65ca0d17f714611206d80314",
+   "gas": "3079914"
   },
   {
-   "what": "tapeout ha",
-   "hash": "0xb3cfbb281f7be611d7763b03b1cfe1292afe4a83afc99acf4283c16a3686c6cf",
-   "gas": "143282"
+   "what": "tapeout sub33 cell",
+   "hash": "0xcfe8870c5e5473563c85a8d0eabff57fa0635bbc2b56a21b5d380cba8cefcef4",
+   "gas": "3173930"
   },
   {
-   "what": "tapeout buf",
-   "hash": "0x0da8d73e222ffc2caf804f2a79d572966ccf5ca660d7762aafc3d263fe2371a0",
-   "gas": "214365"
+   "what": "tapeout score chip (divider)",
+   "hash": "0xb910f310e558339ceabc69432041826eeeeace135f44d9e417b5e197e69b891e",
+   "gas": "4599328"
   },
   {
-   "what": "tapeout grader 20Q",
-   "hash": "0xc50791c9272119102304531d9bb1fea49a71f6d5c832e39bcc559df40b8fae5c",
-   "gas": "2295373"
+   "what": "deploy TestUSDT",
+   "hash": "0x6bb532d0b8a6a0f4a828d2813bd96e0e6f209512bd928221d61920e7966af6f7",
+   "gas": "397068"
   },
   {
-   "what": "tapeout grader 50Q",
-   "hash": "0x8469e9af4cd5dab7afe343f67da104f81638f88173706437c6c7edd2f9fa0943",
-   "gas": "5245654"
+   "what": "deploy Receipts",
+   "hash": "0x563507280776f72b3f49705124dfeb9c5f0f749132176595fe1464c73f485010",
+   "gas": "2956099"
   },
   {
-   "what": "tapeout grader 180Q",
-   "hash": "0x5f19fabc5a035a77fea41609a55136e7bc7e2a58036545f8a6755906115cb26e",
-   "gas": "18066581"
+   "what": "list BTC",
+   "hash": "0x6a0d9077a5cd7567c78dceb4253c1b99c439aebec3d1cad9e4109c84f2c8493f",
+   "gas": "96936"
   },
   {
-   "what": "deploy DrandQuicknetVerifier",
-   "hash": "0x69c3058bfaf8dadadced0791f74c597d81015c8e49a8c067abd9571d3d6887b6",
-   "gas": "865720"
+   "what": "list ETH",
+   "hash": "0x01b600782f772648bea9e77882eee68daf5e2405ee358b2c8f7991970e41e97a",
+   "gas": "79836"
   },
   {
-   "what": "deploy SealedExams",
-   "hash": "0x7bcd78e34d1ed89234e91a2074d119eb434ba76e635219305911db4635259ae1",
-   "gas": "1502956"
+   "what": "list OKB",
+   "hash": "0x2ea5b50ee4e95baf173a2ca3ac5cc7fe2b0726b385ccee416f39c239bc82caae",
+   "gas": "79836"
+  },
+  {
+   "what": "list SOL",
+   "hash": "0x239deec90f4703b5de0b4ecd4c30e23a925c5636bb871a01416c80ffaac98b11",
+   "gas": "79836"
   }
  ],
- "processor": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+ "processor": "0x8fd54e04d9b4008d090118a49f05e7d805ae55b8",
  "cells": {
-  "qc": "1",
-  "fa": "2",
-  "ha": "3",
-  "buf": "4"
+  "ge": "6",
+  "sub32": "8",
+  "sub33": "9"
  },
- "graders": {
-  "20": "5",
-  "50": "6",
-  "180": "7"
- },
- "verifier": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
- "sealed": "0x8a791620dd6260079bf849dc5567adc3f2fdc318"
+ "chipId": "7",
+ "scoreChipId": "10",
+ "usd": "0xcd72b5966010ad8a9cecbca8cbf64496f2bb096b",
+ "receipts": "0x54ec75afacbcc4090ce4c30bcb46309320b84a5a",
+ "startBlock": "48213476",
+ "tokens": [
+  {
+   "symbol": "BTC",
+   "decimals": 3
+  },
+  {
+   "symbol": "ETH",
+   "decimals": 5
+  },
+  {
+   "symbol": "OKB",
+   "decimals": 6
+  },
+  {
+   "symbol": "SOL",
+   "decimals": 6
+  }
+ ]
 }

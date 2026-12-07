@@ -42,6 +42,7 @@ const sub32 = await tape("sub32 cell", cellSubMux(PW).encode(), 2 * PW, PW + 1);
 const sub33 = await tape("sub33 cell", cellSubMux(SW).encode(), 2 * SW, SW + 1);
 const scoreChipId = await tape("score chip (divider)", cellScore(CPU, { ge, sub32, sub33 }).encode(), 97, QB);
 out.cells = { ge: String(ge), sub32: String(sub32), sub33: String(sub33) }; out.chipId = String(chipId); out.scoreChipId = String(scoreChipId); save();
+await new Promise((r) => setTimeout(r, 15_000)); // let load-balanced RPC nodes catch up before eval
 for (const [l, e, t, s] of [[true, 5000n, 5500n, 4800n], [false, 5000n, 4000n, 5100n], [true, 61037900n, 64089795n, 59206763n]] as const) {
   const o = hexToBytes(await pc.readContract({ address: CPU, abi: cAbi, functionName: "eval", args: [scoreChipId, bytesToHex(pack(scoreInput(l, e, t, s)))] }) as Hex);
   const got = o[0] | ((o[1] & 0x03) << 8), want = referencePoints(l, e, t, s);
