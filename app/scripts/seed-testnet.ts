@@ -79,10 +79,11 @@ let seed = Number(process.env.SEED ?? 7); const rnd = () => { seed = (seed * 110
 async function sealOne(i: number, round: number) {
   const snap = Number(await read("snapCount")) - 1;
   const token = FAV[i][round % 4], entry = Number(await read("priceAt", [BigInt(snap), BigInt(token)]));
-  const long = rnd() > 0.45, risk = 0.003 + rnd() * 0.004, rr = 0.8 + rnd() * 1.4;
+  // RISK_MIN/RISK_SPAN/RR_MIN/RR_SPAN tune how far targets and stops sit (fractions of the entry price)
+  const long = rnd() > 0.45, risk = Number(process.env.RISK_MIN ?? 0.003) + rnd() * Number(process.env.RISK_SPAN ?? 0.004), rr = Number(process.env.RR_MIN ?? 0.8) + rnd() * Number(process.env.RR_SPAN ?? 1.4);
   const reward = risk * rr * (rnd() < SKILL[i] ? 0.8 : 1.25);
   const target = Math.round(entry * (long ? 1 + reward : 1 - reward)), stop = Math.round(entry * (long ? 1 - risk : 1 + risk));
-  const horizon = [900, 1800, 3600][Math.floor(rnd() * 3)], delay = 300 + Math.floor(rnd() * 900);
+  const horizon = process.env.HORIZON ? Number(process.env.HORIZON) : [900, 1800, 3600][Math.floor(rnd() * 3)], delay = Number(process.env.DELAY_MIN ?? 300) + Math.floor(rnd() * Number(process.env.DELAY_SPAN ?? 900));
   const body = C.newBody({ token, long, target, stop, horizon, note: NOTES[Math.floor(rnd() * NOTES.length)] });
   const rr2 = roundAt(Math.floor(Date.now() / 1000) + delay, QUICKNET);
   const { sealed, K } = await C.sealBody(body, rr2, QUICKNET);
@@ -96,11 +97,12 @@ async function sealOne(i: number, round: number) {
 }
 
 log(`funder ${funder.address}: ${formatEther(await pc.getBalance({ address: funder.address }))} OKB`);
-await setup();
+if (!process.env.SKIP_SETUP) await setup();
 const ROUNDS = Number(process.env.ROUNDS ?? 5), GAP = Number(process.env.GAP ?? 240);
 for (let round = 0; round < ROUNDS; round++) {
   await fundAll();
-  for (let i = 0; i < callers.length; i++) await sealOne(i, round).catch((e) => log("seal failed", e.message.slice(0, 200)));
+  const only = process.env.ONLY ? process.env.ONLY.split(",").map(Number) : callers.map((_, i) => i); // e.g. ONLY=1,2,3 leaves @okb_maxi free
+  for (const i of only) await sealOne(i, round).catch((e) => log("seal failed", e.message.slice(0, 200)));
   log(`round ${round + 1}/${ROUNDS} sealed; calls on chain: ${await read("callCount")}; funder ${formatEther(await pc.getBalance({ address: funder.address }))} OKB`);
   if (round < ROUNDS - 1) await sleep(GAP * 1000);
 }
