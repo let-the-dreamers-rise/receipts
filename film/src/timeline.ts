@@ -41,7 +41,7 @@ export const SFX: [number, string, number, number?][] = [
   [124, 'shimmer-sparkle-sweep', 0.35],
   [125, 'paper-slice-quick', 0.55],
   [136, 'data-scan', 0.35],
-  [150, 'riser-cine', 0.4],
+  [157.9, 'riser-cine', 0.5],
   [160, 'impact-cine-big', 0.9, -1],
   [168, 'transition-tech-slide', 0.3, -4],
   [192, 'whoosh-fast', 0.3, -6],
