@@ -56,8 +56,8 @@ volume = modal.Volume.from_name("receipts-keeper-data", create_if_missing=True)
     min_containers=1,
     max_containers=1,
     timeout=24 * 3600,
-    cpu=0.5,
-    memory=1024,
+    cpu=0.125,
+    memory=512,
 )
 @modal.concurrent(max_inputs=200)
 @modal.web_server(PORT, startup_timeout=180)
